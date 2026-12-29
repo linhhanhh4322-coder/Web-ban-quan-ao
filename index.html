@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELYA — Thời trang nữ thanh lịch (bản mẫu)</title>
+<meta name="description" content="Đầm, set bộ, áo dài và thời trang công sở nữ. Bản web mẫu để thử đưa lên Netlify.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#222;background:#fffaf7}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #f0e2d8;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-weight:800;letter-spacing:.25em;font-size:22px}.note{font-size:12px;color:#9a6a4f}
+.hero{padding:34px 18px;text-align:center;background:linear-gradient(135deg,#fdf1e7,#fff)}
+.hero h1{font-size:30px;margin:0 0 10px}.hero p{color:#666;max-width:560px;margin:0 auto 16px;line-height:1.5}
+.btn{background:#222;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px 12px 4px}
+.filters button{border:1px solid #e5d3c4;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.filters button.on{background:#222;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px;max-width:1100px;margin:auto}
+@media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:42px}}
+.card{background:#fff;border:1px solid #f0e2d8;border-radius:16px;overflow:hidden}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.card div{padding:12px}.card h3{margin:0 0 4px;font-size:15px;line-height:1.35}
+.code{color:#9a6a4f;font-size:12px}.price{font-weight:800;margin:8px 0}.old{color:#aaa;text-decoration:line-through;font-weight:400;font-size:13px}
+.card button{width:100%;background:#222;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
+footer{padding:28px 18px 90px;text-align:center;color:#777;line-height:1.6}
+.zalo{position:fixed;right:16px;bottom:16px;background:#0068ff;color:#fff;text-decoration:none;font-weight:800;padding:14px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:999px;display:none;max-width:92vw;text-align:center}
+</style></head><body>
+<header><div class="logo">MELYA</div><div class="note">BẢN MẪU — giá &amp; Zalo là chỗ chờ chị sửa</div></header>
+<section class="hero"><h1>Thanh lịch cho mỗi ngày của chị</h1>
+<p>Đầm, set bộ và thời trang công sở nữ. Đây là bản mẫu em dựng sẵn bằng đúng ảnh/mã mình vừa làm, để chị kéo thả thử lên Netlify và lấy địa chỉ miễn phí ngay.</p>
+<button class="btn" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">Xem bộ sưu tập</button></section>
+<nav class="filters" id="f"></nav>
+<main class="grid" id="g"></main>
+<footer>Giao hàng toàn quốc · Đổi size trong 7 ngày · Kiểm tra hàng trước khi thanh toán<br>
+Liên hệ Zalo: <b>[số Zalo của chị]</b> · Bán online toàn quốc</footer>
+<a class="zalo" href="#" onclick="toast('Chị thay link Zalo của chị vào đây nhé');return false">Chat Zalo</a>
+<div id="toast"></div>
+<script>
+// ===== CHỊ SỬA Ở ĐÂY: tên, mã, giá, danh mục từng sản phẩm =====
+const SP=[
+ {ten:"Đầm kem ngà cổ thuyền hoa hồng",ma:"6F5L184K",gia:990000,giaCu:1290000,dm:"Đầm",anh:"images/6F5L184K.jpg"},
+ {ten:"Set navy cổ nơ trắng, chân váy midi",ma:"6F4E278P + 6F4E295X",gia:1090000,giaCu:1390000,dm:"Set bộ",anh:"images/6F4E278P.jpg"},
+ {ten:"Đầm hồng phấn capelet ngọc trai",ma:"6F5L170H",gia:890000,giaCu:1190000,dm:"Đầm",anh:"images/6F5L170H.jpg"},
+ {ten:"Đầm đen hoa trà dự tiệc",ma:"6S5P143D",gia:1190000,giaCu:1490000,dm:"Đầm",anh:"images/6S5P143D.jpg"},
+ {ten:"Đầm tweed xám cổ trắng công sở",ma:"6F4E318P",gia:990000,giaCu:1290000,dm:"Công sở",anh:"images/6F4E318P.jpg"},
+ {ten:"Set áo peplum đen, quần trắng ống rộng",ma:"6F5L178D / 502E018TC",gia:1090000,giaCu:1390000,dm:"Set bộ",anh:"images/6F5L178D.jpg"},
+];
+const tien=n=>n.toLocaleString("vi-VN")+"đ";
+const cats=["Tất cả",...new Set(SP.map(x=>x.dm))];
+let cur="Tất cả";
+function ve(){
+ document.getElementById("f").innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" onclick="cur='${c}';ve()">${c}</button>`).join("");
+ document.getElementById("g").innerHTML=SP.filter(x=>cur==="Tất cả"||x.dm===cur).map(x=>`
+  <article class="card"><img src="${x.anh}" alt="${x.ten}"><div>
+  <h3>${x.ten}</h3><div class="code">Mã: ${x.ma} · Size S/M/L/XL</div>
+  <div class="price">${tien(x.gia)} <span class="old">${tien(x.giaCu)}</span></div>
+  <button onclick="toast('Đã chọn ${x.ma} — bản mẫu chưa nhận đơn thật, chị nhắn Zalo để chốt nhé')">Mua ngay</button>
+  </div></article>`).join("");
+}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",3200)}
+ve();
+</script></body></html>
