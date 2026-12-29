@@ -164,6 +164,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
     <button data-f="dam">Đầm</button>
     <button data-f="set">Set bộ</button>
     <button data-f="cong-so">Công sở</button>
+    <button data-f="ao-dai">Áo dài</button>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -241,7 +242,19 @@ const products=[
  {code:"6F5L170H",name:"Đầm hồng dịu dàng",cat:"dam",label:"Đầm tiệc",img:"images/6F5L170H.jpg"},
  {code:"6S5P143D",name:"Đầm đen sang trọng",cat:"dam",label:"Đầm tiệc",img:"images/6S5P143D.jpg"},
  {code:"6F4E318P",name:"Đầm tweed công sở",cat:"cong-so",label:"Công sở",img:"images/6F4E318P.jpg"},
- {code:"6F5L178D",name:"Set áo đen quần trắng",cat:"set",label:"Set bộ",img:"images/6F5L178D.jpg"}
+ {code:"6F5L178D",name:"Set áo đen quần trắng",cat:"set",label:"Set bộ",img:"images/6F5L178D.jpg"},
+ {code:"2410P01DO",name:"Đầm đỏ đô đính đá",cat:"dam",label:"Đầm tiệc",img:"images/2410P01DO.jpg",price:"2.498.000đ"},
+ {code:"6F5L258O",name:"Đầm tiệc đỏ đô",cat:"dam",label:"Đầm tiệc",img:"images/6F5L258O.jpg"},
+ {code:"6F5L172K",name:"Đầm kem dự tiệc",cat:"dam",label:"Đầm tiệc",img:"images/6F5L172K.jpg"},
+ {code:"6F5P160N",name:"Đầm đỏ đô đuôi cá",cat:"dam",label:"Đầm tiệc",img:"images/6F5P160N.jpg"},
+ {code:"6F4E321P + 6F4E307T",name:"Set peplum navy, váy trắng",cat:"cong-so",label:"Công sở",img:"images/6F4E321P.jpg"},
+ {code:"6H2L413P",name:"Áo dài hồng phấn",cat:"ao-dai",label:"Áo dài",img:"images/6H2L413P.jpg"},
+ {code:"6H5L199H",name:"Áo dài thanh lịch",cat:"ao-dai",label:"Áo dài",img:"images/6H5L199H.jpg"},
+ {code:"6H2P282P",name:"Áo dài duyên dáng",cat:"ao-dai",label:"Áo dài",img:"images/6H2P282P.jpg"},
+ {code:"6H4E257H",name:"Set đi lễ cam đào",cat:"set",label:"Set bộ",img:"images/6H4E257H.jpg"},
+ {code:"6F2E393D",name:"Đầm đen thanh lịch",cat:"dam",label:"Đầm",img:"images/6F2E393D.jpg"},
+ {code:"6F4E334P",name:"Đầm xanh xám công sở",cat:"cong-so",label:"Công sở",img:"images/6F4E334P.jpg"},
+ {code:"6F4E299K",name:"Đầm hồng nhẹ nhàng",cat:"dam",label:"Đầm",img:"images/6F4E299K.jpg"}
 ];
 const grid=document.getElementById('grid');
 function render(f){
@@ -252,7 +265,7 @@ function render(f){
       <div class="cat">${p.label}</div>
       <h3>${p.name}</h3>
       <p class="code">Mã sản phẩm: ${p.code}</p>
-      <div class="row"><span class="price">Liên hệ tư vấn</span>
+      <div class="row"><span class="price">${p.price||"Liên hệ tư vấn"}</span>
       <a class="ask" href="https://zalo.me/124859027318271580" target="_blank" rel="noopener">Hỏi mẫu này</a></div>
     </div>
   </article>`).join('');
